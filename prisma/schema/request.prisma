@@ -1,0 +1,26 @@
+enum RequestStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  ACTIVE
+  COMPLETED
+}
+
+model RentalRequest {
+  id String @id @default(uuid())
+  propertyId String
+  tenantId String
+  status RequestStatus @default(PENDING)
+  message String?
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  property Property @relation(fields: [propertyId], references: [id], onDelete: Cascade)
+  tenant User @relation(fields: [tenantId], references: [id], onDelete: Cascade)
+  payments Payment[]
+
+  @@index([propertyId])
+  @@index([tenantId])
+  @@map("rental_requests")
+}
